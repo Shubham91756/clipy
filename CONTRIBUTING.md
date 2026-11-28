@@ -82,10 +82,21 @@ The other packages run anywhere.
 
 ### Troubleshooting
 
+- **Wrong pnpm version:** A direct pnpm 9.0.0 install prints
+  `WARN This project is configured to use v10.18.0 of pnpm. Your current pnpm is v9.0.0`.
+  Use Corepack (`corepack enable`) to select the version pinned in
+  `package.json`. This warning does not prevent the install from succeeding.
+- **Node.js below 20.19:** With Node.js v20.18.0, pnpm prints
+  `WARN Unsupported engine: wanted: {"node":">=20.19"} (current: {"node":"v20.18.0","pnpm":"10.18.0"})`
+  for `packages/moments` and `packages/transcribe`; the install still
+  succeeds. Use Node.js 20.19 or newer.
 - **FFmpeg missing from `PATH`:** The transcription tests invoke `ffmpeg`
   directly to create fixtures. Without it, they fail with
   `Error: spawnSync ffmpeg ENOENT`. Install FFmpeg and ensure the executable
   is on `PATH`.
+- **Xvfb missing on Linux:** Vitest reports
+  `↓ test/linux.integration.test.ts (10 tests | 10 skipped)`. Install the
+  Linux capture-test prerequisites listed above to run the real-recording tests.
 
 `packages/moments/src/generated/` is generated from the code the hosted
 Clipy uses, so both pick moments the same way. Propose changes to it in a
