@@ -80,6 +80,13 @@ ffmpeg that has x11grab and libx264 (`sudo apt-get install ffmpeg xvfb xauth
 libxtst6`); elsewhere they are skipped and the rest of the suite still runs.
 The other packages run anywhere.
 
+### Troubleshooting
+
+- **FFmpeg missing from `PATH`:** The transcription tests invoke `ffmpeg`
+  directly to create fixtures. Without it, they fail with
+  `Error: spawnSync ffmpeg ENOENT`. Install FFmpeg and ensure the executable
+  is on `PATH`.
+
 `packages/moments/src/generated/` is generated from the code the hosted
 Clipy uses, so both pick moments the same way. Propose changes to it in a
 pull request as usual; a maintainer applies the change at its source so the
